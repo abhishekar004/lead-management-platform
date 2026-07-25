@@ -1,0 +1,12 @@
+{
+  "name": "lead-management-platform-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root workspace runner for Lead Management Platform",
+  "scripts": {
+    "test": "cd backend && npm test",
+    "seed": "cd backend && npm run seed",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  }
+}
