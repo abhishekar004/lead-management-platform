@@ -1,6 +1,20 @@
 import { ApiError } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const getApiBase = (): string => {
+  const envUrl = import.meta.env.VITE_API_BASE_URL;
+  if (!envUrl) return '/api/v1';
+
+  // Strip trailing slashes
+  const cleanUrl = envUrl.replace(/\/+$/, '');
+
+  // If user passed root URL without /api/v1, auto-append /api/v1
+  if (!cleanUrl.endsWith('/api/v1')) {
+    return `${cleanUrl}/api/v1`;
+  }
+  return cleanUrl;
+};
+
+const API_BASE = getApiBase();
 
 export class FetchError extends Error {
   code: string;
@@ -27,7 +41,7 @@ export const apiRequest = async <T>(
       ...defaultHeaders,
       ...options.headers,
     },
-    credentials: 'include', // Ensure httpOnly cookies are included in cross-origin requests
+    credentials: 'include',
   });
 
   const data = await response.json().catch(() => ({}));

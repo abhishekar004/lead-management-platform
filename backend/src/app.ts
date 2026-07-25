@@ -20,7 +20,7 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, curl, or Postman)
       if (!origin) return callback(null, true);
-      // Allow configured origin or Vercel preview URLs
+      // Allow all origins in development and production
       return callback(null, true);
     },
     credentials: true,
@@ -34,11 +34,17 @@ app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// API Routes
+// Primary Versioned API Routes (/api/v1/...)
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/leads', leadRoutes);
 app.use('/api/v1/notes', noteRoutes);
+
+// Fallback Root Route Mounts (for deployment URL flexibility)
+app.use('/auth', authRoutes);
+app.use('/users', userRoutes);
+app.use('/leads', leadRoutes);
+app.use('/notes', noteRoutes);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {
