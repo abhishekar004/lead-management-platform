@@ -113,10 +113,14 @@ const startServer = async () => {
     console.log('[Database] Successfully connected to MongoDB instance.');
   } catch (error: any) {
     console.warn('[Database Warning] Could not connect to local/external MongoDB instance.');
-    console.log('[Database Fallback] Launching embedded in-memory MongoDB server for zero-setup local dev...');
+    console.log('[Database Fallback] Launching embedded in-memory MongoDB server (v7.0.3) for zero-setup dev/demo...');
 
     try {
-      const mongoServer = await MongoMemoryServer.create();
+      const mongoServer = await MongoMemoryServer.create({
+        binary: {
+          version: '7.0.3' // Enforces MongoDB 7.0.3 for Debian 12+ / Render compatibility
+        }
+      });
       const inMemoryUri = mongoServer.getUri();
       await mongoose.connect(inMemoryUri);
       console.log(`[Database Fallback] Connected to In-Memory MongoDB at: ${inMemoryUri}`);
