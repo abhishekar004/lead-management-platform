@@ -109,7 +109,7 @@ const seedInMemoryDatabase = async () => {
 const startServer = async () => {
   try {
     console.log(`[Database] Attempting connection to MongoDB at: ${config.mongoUri}`);
-    await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 3000 });
+    await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 3000 } as any);
     console.log('[Database] Successfully connected to MongoDB instance.');
   } catch (error: any) {
     console.warn('[Database Warning] Could not connect to local/external MongoDB instance.');
